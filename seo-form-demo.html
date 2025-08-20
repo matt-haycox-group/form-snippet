@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive SEO Audit Form Demo</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #f0f2f5;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        .demo-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .demo-title {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .demo-description {
+            color: #666;
+            font-size: 1rem;
+        }
+        
+        .form-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-header">
+        <h1 class="demo-title">🚀 Interactive SEO Lead Magnet Form</h1>
+        <p class="demo-description">
+            A beautiful 2-step form that collects domain and email interactively.<br>
+            Perfect for SEO agencies and marketing services.
+        </p>
+    </div>
+
+    <div class="form-wrapper">
+        <!-- The form will be injected here -->
+        <div id="seo-form-container"></div>
+    </div>
+    
+    <!-- Include the CDN script -->
+    <script src="seo-form-cdn.js"></script>
+    
+    <script>
+        // Custom handler to process form submissions
+        window.onSEOFormSubmit = async function(formData) {
+            console.log('🎯 SEO Audit form submitted:', formData);
+            
+            // Simulate API processing time
+            await new Promise(resolve => setTimeout(resolve, 2500));
+            
+            // Here you would typically:
+            // 1. Send data to your CRM (HubSpot, Salesforce, etc.)
+            // 2. Trigger email automation
+            // 3. Generate actual SEO audit report
+            // 4. Add to mailing list
+            
+            console.log('✅ Lead captured and processing started!');
+        };
+        
+        // Listen for form submission events
+        window.addEventListener('seoAuditFormSubmitted', function(event) {
+            const formData = event.detail;
+            console.log('📊 Analytics: New SEO audit request for', formData.domain);
+            
+            // Track with Google Analytics
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'form_submit', {
+                    'event_category': 'seo_audit',
+                    'event_label': 'lead_magnet',
+                    'custom_map': {'custom_dimension_1': formData.domain}
+                });
+            }
+            
+            // Track with Facebook Pixel
+            if (typeof fbq !== 'undefined') {
+                fbq('track', 'Lead', {
+                    content_name: 'SEO Audit Request',
+                    content_category: 'Lead Magnet'
+                });
+            }
+        });
+        
+        // Initialize the interactive form
+        SEOFormCDN.init('seo-form-container', {
+            title: 'Get Your Free SEO Audit Report',
+            subtitle: 'Discover what\'s holding your website back — it only takes 30 seconds',
+            domainLabel: 'What\'s your website domain?',
+            emailLabel: 'Where should we send your SEO report?',
+            nextButtonText: 'Analyze My Site',
+            buttonText: 'Get My Free Report'
+        });
+    </script>
+</body>
+</html>

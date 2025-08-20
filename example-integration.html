@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEO Form Integration Example</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .integration-examples {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .example-section {
+            margin-bottom: 60px;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .example-title {
+            color: #333;
+            border-bottom: 2px solid #ff6b35;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .code-block {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+        
+        .form-container {
+            margin: 30px 0;
+        }
+        
+        .note {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .success-note {
+            background: #e8f5e8;
+            border-left: 4px solid #4caf50;
+            padding: 15px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-header">
+        <h1>SEO Form CDN Integration Examples</h1>
+        <p>Multiple ways to integrate the SEO lead magnet form into your website</p>
+    </div>
+
+    <div class="integration-examples">
+        <!-- Example 1: Basic Integration -->
+        <div class="example-section">
+            <h2 class="example-title">Example 1: Basic Integration</h2>
+            <p>The simplest way to add the form to your website:</p>
+            
+            <div class="code-block">
+&lt;!-- Add this to your HTML --&gt;
+&lt;div id="insurance-form-basic"&gt;&lt;/div&gt;
+
+&lt;!-- Include the CDN script --&gt;
+&lt;script src="seo-form-cdn.js"&gt;&lt;/script&gt;
+
+&lt;!-- Initialize the form --&gt;
+&lt;script&gt;
+    SEOFormCDN.init('seo-form-basic');
+&lt;/script&gt;
+            </div>
+            
+            <div class="note">
+                <strong>Note:</strong> This creates a form with default styling and behavior.
+            </div>
+            
+            <div class="form-container">
+                <div id="insurance-form-basic"></div>
+            </div>
+        </div>
+
+        <!-- Example 2: Custom Text -->
+        <div class="example-section">
+            <h2 class="example-title">Example 2: Customized Text</h2>
+            <p>Customize the form title, subtitle, and button text:</p>
+            
+            <div class="code-block">
+&lt;div id="insurance-form-custom"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+    InsuranceFormCDN.init('insurance-form-custom', {
+        title: 'Get Your Custom Insurance Quote',
+        subtitle: 'Tailored protection for your business',
+        buttonText: 'Start Application'
+    });
+&lt;/script&gt;
+            </div>
+            
+            <div class="form-container">
+                <div id="insurance-form-custom"></div>
+            </div>
+        </div>
+
+        <!-- Example 3: With Custom Callback -->
+        <div class="example-section">
+            <h2 class="example-title">Example 3: Custom Form Submission Handler</h2>
+            <p>Handle form submissions with your own custom function:</p>
+            
+            <div class="code-block">
+&lt;div id="insurance-form-callback"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+    // Define your custom submission handler
+    window.onInsuranceFormSubmit = async function(formData) {
+        console.log('Custom handler received:', formData);
+        
+        // Send to your API
+        const response = await fetch('/api/insurance-quotes', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(formData)
+        });
+        
+        if (!response.ok) {
+            throw new Error('Failed to submit form');
+        }
+        
+        // You can also redirect or show custom success message
+        // window.location.href = '/thank-you';
+    };
+    
+    // Initialize the form
+    InsuranceFormCDN.init('insurance-form-callback');
+&lt;/script&gt;
+            </div>
+            
+            <div class="success-note">
+                <strong>Pro Tip:</strong> The custom handler receives the form data and should return a Promise. 
+                You can send the data to your backend, analytics, or any third-party service.
+            </div>
+            
+            <div class="form-container">
+                <div id="insurance-form-callback"></div>
+            </div>
+        </div>
+
+        <!-- Example 4: Event Listeners -->
+        <div class="example-section">
+            <h2 class="example-title">Example 4: Using Event Listeners</h2>
+            <p>Listen for form submission events:</p>
+            
+            <div class="code-block">
+&lt;div id="insurance-form-events"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+    // Listen for the form submission event
+    window.addEventListener('insuranceFormSubmitted', function(event) {
+        const formData = event.detail;
+        console.log('Form submitted via event:', formData);
+        
+        // Track with Google Analytics
+        if (typeof gtag !== 'undefined') {
+            gtag('event', 'form_submit', {
+                'event_category': 'insurance',
+                'event_label': 'quote_request'
+            });
+        }
+        
+        // Track with Facebook Pixel
+        if (typeof fbq !== 'undefined') {
+            fbq('track', 'Lead');
+        }
+    });
+    
+    InsuranceFormCDN.init('insurance-form-events');
+&lt;/script&gt;
+            </div>
+            
+            <div class="form-container">
+                <div id="insurance-form-events"></div>
+            </div>
+        </div>
+
+        <!-- Example 5: Auto-Initialize -->
+        <div class="example-section">
+            <h2 class="example-title">Example 5: Auto-Initialize</h2>
+            <p>Automatically initialize forms with a data attribute:</p>
+            
+            <div class="code-block">
+&lt;!-- Form will auto-initialize when the page loads --&gt;
+&lt;div id="insurance-form-auto" data-insurance-form-auto-init&gt;&lt;/div&gt;
+
+&lt;script src="insurance-form-cdn.js"&gt;&lt;/script&gt;
+&lt;!-- No additional JavaScript needed! --&gt;
+            </div>
+            
+            <div class="note">
+                <strong>Note:</strong> Just add the <code>data-insurance-form-auto-init</code> attribute and the form will initialize automatically.
+            </div>
+            
+            <div class="form-container">
+                <div id="insurance-form-auto" data-insurance-form-auto-init></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include the CDN script -->
+    <script src="insurance-form-cdn.js"></script>
+
+    <!-- Initialize all examples -->
+    <script>
+        // Example 1: Basic
+        InsuranceFormCDN.init('insurance-form-basic');
+
+        // Example 2: Custom text
+        InsuranceFormCDN.init('insurance-form-custom', {
+            title: 'Get Your Custom Insurance Quote',
+            subtitle: 'Tailored protection for your business',
+            buttonText: 'Start Application'
+        });
+
+        // Example 3: Custom callback
+        window.onInsuranceFormSubmit = async function(formData) {
+            console.log('Custom handler received:', formData);
+            
+            // Simulate API call
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            
+            alert('Form submitted successfully via custom handler!');
+        };
+        InsuranceFormCDN.init('insurance-form-callback');
+
+        // Example 4: Event listeners
+        window.addEventListener('insuranceFormSubmitted', function(event) {
+            const formData = event.detail;
+            console.log('Form submitted via event:', formData);
+            
+            // You can track analytics here
+        });
+        InsuranceFormCDN.init('insurance-form-events');
+
+        // Example 5 auto-initializes via data attribute
+    </script>
+</body>
+</html>
